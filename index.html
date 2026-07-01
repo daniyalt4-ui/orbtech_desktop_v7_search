@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrbTech — Homepage (Desktop)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#0b9747;--gd:#087a38;--gl:#e8f7ee;--blk:#0a0a0a;--gray:#f6f6f6;--gray2:#ebebeb;--txt:#0a0a0a;--txts:#555;--txtm:#999;--bdr:rgba(0,0,0,0.09);--jk:'Plus Jakarta Sans',sans-serif;--int:'Inter',sans-serif}
+body{font-family:var(--int);background:#fff;width:100%}
+.ul{position:relative;display:inline}
+.ul::after{content:'';position:absolute;left:0;bottom:-6px;width:100%;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6 Q50 1 100 5 Q150 9 198 4' fill='none' stroke='%230b9747' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center bottom;background-size:100% 100%;pointer-events:none}
+.nav{background:var(--blk);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;position:relative;z-index:100}
+.nav-right{display:flex;align-items:center;gap:28px}
+.nav-link{font-family:var(--int);color:rgba(255,255,255,.5);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px;padding:4px 0;border-bottom:2px solid transparent;transition:all .15s}
+.nav-link:hover,.nav-link.hov{color:#fff;border-bottom-color:var(--g)}
+.nav-cta{font-family:var(--int);background:var(--g);color:#fff;font-size:12px;font-weight:600;padding:9px 20px;border-radius:7px;cursor:pointer;border:none;transition:background .15s}
+.nav-cta:hover{background:var(--gd)}
+.mega{position:fixed;top:56px;left:0;right:0;background:#111;border-top:1px solid rgba(255,255,255,.06);display:none;z-index:200}
+.mega.open{display:flex}
+.mega-left{width:200px;flex-shrink:0;border-right:1px solid rgba(255,255,255,.06);padding:10px 0}
+.mega-svc{font-family:var(--int);padding:12px 22px;color:rgba(255,255,255,.45);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-left:2px solid transparent;transition:all .15s}
+.mega-svc:hover,.mega-svc.act{color:#fff;background:rgba(255,255,255,.04);border-left-color:var(--g)}
+.mega-right{flex:1;padding:24px 28px}
+.mega-title{font-family:var(--jk);color:#fff;font-size:15px;font-weight:700;margin-bottom:5px}
+.mega-desc{font-family:var(--int);color:rgba(255,255,255,.35);font-size:11px;margin-bottom:20px;line-height:1.55}
+.mega-uses{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mega-use{padding:11px 14px;border:1px solid rgba(255,255,255,.07);border-radius:8px;cursor:pointer;transition:border-color .15s}
+.mega-use:hover{border-color:var(--g)}
+.mega-use-t{font-family:var(--jk);color:#fff;font-size:11px;font-weight:600;margin-bottom:3px}
+.mega-use-d{font-family:var(--int);color:rgba(255,255,255,.35);font-size:10px;line-height:1.4}
+.mega-foot{margin-top:18px;display:flex;align-items:center;gap:12px}
+.mega-foot-btn{font-family:var(--int);background:var(--g);color:#fff;font-size:11px;font-weight:600;padding:8px 16px;border-radius:6px;cursor:pointer;border:none}
+.mega-foot-link{font-family:var(--int);color:rgba(255,255,255,.3);font-size:11px;cursor:pointer}
+.mega-foot-link:hover{color:#fff}
+.hero{background:var(--blk);padding:88px 40px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;right:-60px;top:50%;transform:translateY(-50%);opacity:.05;pointer-events:none}
+.hero-h1{font-family:var(--jk);color:#fff;font-size:54px;font-weight:800;line-height:1.1;letter-spacing:-.04em;margin-bottom:20px;max-width:620px;position:relative;z-index:1}
+.hero-sub{font-family:var(--int);color:rgba(255,255,255,.42);font-size:15px;line-height:1.6;margin-bottom:34px;max-width:440px;position:relative;z-index:1}
+.hero-ctas{display:flex;gap:12px;position:relative;z-index:1}
+.btn-green{font-family:var(--int);background:var(--g);color:#fff;border:none;padding:14px 30px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;letter-spacing:.01em}
+.btn-green:hover{background:var(--gd)}
+.btn-sec{font-family:var(--int);background:var(--g);color:#fff;border:none;padding:14px 30px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;letter-spacing:.01em}
+.btn-sec:hover{background:var(--gd)}
+.proof{background:#111;padding:22px 40px;display:flex;gap:52px;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.proof-n{font-family:var(--jk);color:var(--g);font-size:26px;font-weight:800;letter-spacing:-.02em}
+.proof-l{font-family:var(--int);color:rgba(255,255,255,.3);font-size:11px;margin-top:3px;line-height:1.4}
+.sec{padding:60px 40px;border-bottom:1px solid var(--bdr)}
+.sec-eye{font-family:var(--int);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:10px}
+.sec-h{font-family:var(--jk);font-size:34px;font-weight:800;color:var(--txt);margin-bottom:32px;letter-spacing:-.03em;line-height:1.15}
+.sec-sub{font-family:var(--int);font-size:13px;color:var(--txts);line-height:1.65;margin-top:-22px;margin-bottom:28px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.svc-card{border:1px solid var(--bdr);border-radius:12px;padding:20px;cursor:pointer;transition:all .2s}
+.svc-card:hover{border-color:var(--g);background:var(--gl)}
+.svc-card.dashed{border-style:dashed;cursor:default;display:flex;flex-direction:column;justify-content:space-between}
+.svc-ico{width:36px;height:36px;border-radius:9px;background:var(--gl);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.svc-ico i{font-size:17px;color:var(--g)}
+.svc-name{font-family:var(--jk);font-size:13px;font-weight:700;color:var(--txt);margin-bottom:6px}
+.svc-lines{font-family:var(--int);font-size:11px;color:var(--txts);line-height:1.65}
+.svc-cta{font-family:var(--int);background:var(--g);color:#fff;border:none;padding:10px 16px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;width:100%;margin-top:14px;transition:background .15s;text-align:center}
+.svc-cta:hover{background:var(--gd)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.story-video{background:#111;border-radius:14px;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,.07);transition:border-color .2s}
+.story-video:hover{border-color:rgba(11,151,71,.35)}
+.story-play{width:52px;height:52px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;margin-bottom:10px;transition:transform .2s}
+.story-video:hover .story-play{transform:scale(1.08)}
+.story-play i{color:#fff;font-size:22px}
+.story-vid-lbl{font-family:var(--int);color:rgba(255,255,255,.28);font-size:11px}
+.story-q{font-family:var(--jk);font-size:24px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-.02em;margin-bottom:18px}
+.story-body{font-family:var(--int);font-size:13px;color:rgba(255,255,255,.42);line-height:1.75;margin-bottom:20px}
+.f-av{width:36px;height:36px;border-radius:50%;background:rgba(11,151,71,.15);border:2px solid var(--g);display:flex;align-items:center;justify-content:center;font-family:var(--jk);font-size:13px;font-weight:700;color:var(--g)}
+.f-name{font-family:var(--jk);font-size:12px;font-weight:700;color:#fff}
+.f-role{font-family:var(--int);font-size:11px;color:rgba(255,255,255,.35)}
+.proc-track{display:flex;position:relative;margin-bottom:22px}
+.proc-track::before{content:'';position:absolute;top:16px;left:16px;right:16px;height:1px;background:var(--bdr);z-index:0}
+.proc-step{flex:1;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:1}
+.proc-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--bdr);background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--jk);font-size:12px;font-weight:700;color:var(--txtm);margin-bottom:8px;transition:all .2s}
+.proc-step.act .proc-dot{border-color:var(--g);background:var(--g);color:#fff}
+.proc-step.done .proc-dot{border-color:var(--g);background:var(--gl);color:var(--g)}
+.proc-lbl{font-family:var(--int);font-size:11px;color:var(--txts);text-align:center;transition:color .2s}
+.proc-step.act .proc-lbl{color:var(--g);font-weight:600}
+.proc-detail{background:var(--gray);border-radius:12px;padding:18px 22px;font-family:var(--int);font-size:12px;color:var(--txts);line-height:1.75;border-left:3px solid var(--g)}
+.proc-detail strong{font-family:var(--jk);color:var(--txt);font-weight:700;display:block;margin-bottom:5px;font-size:13px}
+.ba-toggle{display:flex;gap:8px;margin-bottom:22px}
+.ba-btn{font-family:var(--int);padding:7px 18px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--g);background:#fff;color:var(--g);transition:all .2s}
+.ba-btn.act{background:var(--g);border-color:var(--g);color:#fff}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.ba-card{border-radius:12px;padding:22px;border:1px solid var(--bdr)}
+.ba-tag{font-family:var(--int);font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:12px;letter-spacing:.07em;text-transform:uppercase}
+.ba-before .ba-tag{background:#fde8e8;color:#b03030}
+.ba-after .ba-tag{background:var(--gl);color:var(--gd)}
+.ba-n{font-family:var(--jk);font-size:30px;font-weight:800;color:var(--txt);letter-spacing:-.03em}
+.ba-d{font-family:var(--int);font-size:12px;color:var(--txts);margin-top:3px;margin-bottom:14px}
+.ba-bar-bg{height:5px;background:var(--gray2);border-radius:3px;margin-bottom:5px;overflow:hidden}
+.ba-bar-fill{height:5px;border-radius:3px;transition:width 1s ease}
+.ba-note{font-family:var(--int);font-size:10px;color:var(--txtm)}
+.ba-recall{display:flex;align-items:center;justify-content:space-between;background:var(--gray);border-radius:10px;padding:16px 20px}
+.ba-recall-copy{font-family:var(--jk);font-size:14px;font-weight:700;color:var(--txt)}
+.ba-recall-sub{font-family:var(--int);font-size:11px;color:var(--txts);margin-top:3px}
+.calc-sliders{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:22px}
+.calc-group{border:1.5px solid var(--g);border-radius:10px;padding:16px 18px}
+.calc-group label{font-family:var(--int);font-size:11px;color:var(--txts);margin-bottom:8px;display:block;font-weight:500}
+.calc-group input[type=range]{width:100%;margin-bottom:6px;accent-color:var(--g)}
+.calc-val{font-family:var(--jk);font-size:16px;font-weight:700;color:var(--txt)}
+.calc-out{background:var(--blk);border-radius:12px;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc-cl{font-family:var(--int);font-size:11px;color:rgba(255,255,255,.35);margin-bottom:6px}
+.calc-cv{font-family:var(--jk);font-size:30px;font-weight:800;letter-spacing:-.03em}
+.calc-item1 .calc-cv{color:#e74c3c}
+.calc-item2 .calc-cv{color:var(--g)}
+.calc-note{font-family:var(--int);font-size:11px;color:rgba(255,255,255,.28);margin-top:16px;line-height:1.6;grid-column:1/-1;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+.cl-list{display:flex;flex-direction:column;gap:8px}
+.cl-item{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--bdr);border-radius:9px;cursor:pointer;transition:all .2s;user-select:none}
+.cl-item:hover{border-color:rgba(11,151,71,.3)}
+.cl-item.chk{border-color:var(--g);background:var(--gl)}
+.cl-box{width:20px;height:20px;border-radius:5px;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.cl-item.chk .cl-box{background:var(--g);border-color:var(--g)}
+.cl-item.chk .cl-box i{color:#fff;font-size:12px}
+.cl-text{font-family:var(--int);font-size:12px;color:var(--txt);flex:1}
+.cl-tag{font-family:var(--int);font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--gray);color:var(--txts);flex-shrink:0}
+.cl-result{margin-top:14px;border-radius:12px;overflow:hidden;display:none}
+.cl-result.show{display:block}
+.cl-res-head{background:var(--g);padding:14px 20px;display:flex;align-items:center;gap:12px}
+.cl-res-head i{color:#fff;font-size:20px}
+.cl-res-title{font-family:var(--jk);color:#fff;font-size:14px;font-weight:700}
+.cl-res-sub{font-family:var(--int);color:rgba(255,255,255,.65);font-size:11px;margin-top:2px}
+.cl-res-body{background:var(--gl);padding:16px 20px}
+.cl-recs{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.cl-rec{font-family:var(--int);display:flex;align-items:center;gap:8px;font-size:12px;color:var(--txt)}
+.cl-rec i{color:var(--g);font-size:14px;flex-shrink:0}
+.cl-res-cta{font-family:var(--int);background:var(--g);color:#fff;border:none;padding:11px 22px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s}
+.cl-res-cta:hover{background:var(--gd)}
+.chat-section-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.chat-recall{background:var(--gray);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.chat-recall-title{font-family:var(--jk);font-size:16px;font-weight:800;color:var(--txt);letter-spacing:-.01em}
+.chat-recall-sub{font-family:var(--int);font-size:12px;color:var(--txts);line-height:1.6}
+.chat-recall-items{display:flex;flex-direction:column;gap:8px}
+.chat-recall-item{display:flex;align-items:center;gap:8px;font-family:var(--int);font-size:12px;color:var(--txts)}
+.chat-recall-item i{color:var(--g);font-size:14px;flex-shrink:0}
+.chat-win{border:1px solid var(--bdr);border-radius:16px;background:#fff;overflow:hidden}
+.chat-hdr{background:var(--blk);padding:14px 16px;display:flex;align-items:center;gap:12px}
+.chat-av{width:32px;height:32px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chat-av i{color:#fff;font-size:16px}
+.chat-name{font-family:var(--jk);color:#fff;font-size:13px;font-weight:700}
+.chat-status{font-family:var(--int);color:rgba(255,255,255,.35);font-size:10px;display:flex;align-items:center;gap:4px;margin-top:2px}
+.chat-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--g);display:inline-block}
+.chat-msgs{padding:12px;height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:7px}
+.msg{font-family:var(--int);font-size:11px;line-height:1.5;padding:8px 11px;border-radius:10px;max-width:88%}
+.msg.bot{background:var(--gray);color:var(--txt);align-self:flex-start;border-radius:2px 10px 10px 10px}
+.msg.user{background:var(--g);color:#fff;align-self:flex-end;border-radius:10px 2px 10px 10px}
+.chat-sugs{padding:0 12px 8px;display:flex;flex-wrap:wrap;gap:5px}
+.chat-sug{font-family:var(--int);font-size:10px;padding:5px 10px;border:1px solid var(--bdr);border-radius:12px;cursor:pointer;color:var(--txts);transition:all .15s;background:#fff}
+.chat-sug:hover{border-color:var(--g);color:var(--g)}
+.chat-inp-row{padding:10px;border-top:1px solid var(--bdr);display:flex;gap:8px}
+.chat-inp{font-family:var(--int);flex:1;border:1px solid var(--bdr);border-radius:7px;padding:8px 12px;font-size:11px;color:var(--txt);outline:none;background:#fff;transition:border-color .15s}
+.chat-inp:focus{border-color:var(--g)}
+.chat-send{background:var(--g);border:none;border-radius:7px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s}
+.chat-send:hover{background:var(--gd)}
+.chat-send i{color:#fff;font-size:15px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;padding:36px;width:440px;max-width:92%}
+.modal-title{font-family:var(--jk);font-size:24px;font-weight:800;color:var(--txt);margin-bottom:6px;letter-spacing:-.02em}
+.modal-sub{font-family:var(--int);font-size:12px;color:var(--txts);margin-bottom:26px;line-height:1.55}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mf{margin-bottom:14px}
+.mf label{font-family:var(--int);font-size:11px;font-weight:500;color:var(--txts);display:block;margin-bottom:5px}
+.mf input,.mf select,.mf textarea{font-family:var(--int);width:100%;border:1px solid var(--bdr);border-radius:7px;padding:9px 12px;font-size:12px;color:var(--txt);outline:none;transition:border-color .15s;background:#fff}
+.mf input:focus,.mf select:focus,.mf textarea:focus{border-color:var(--g)}
+.mf textarea{height:80px;resize:none}
+.modal-actions{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.modal-cancel{font-family:var(--int);font-size:12px;color:var(--txts);background:none;border:none;cursor:pointer}
+.modal-submit{font-family:var(--int);background:var(--g);color:#fff;border:none;padding:11px 26px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s}
+.modal-submit:hover{background:var(--gd)}
+.modal-success{display:none;text-align:center;padding:20px 0}
+.modal-success.show{display:block}
+.success-icon{width:56px;height:56px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.success-icon i{color:var(--g);font-size:26px}
+.success-title{font-family:var(--jk);font-size:20px;font-weight:800;color:var(--txt);margin-bottom:8px}
+.success-body{font-family:var(--int);font-size:12px;color:var(--txts);line-height:1.6;margin-bottom:20px}
+.footer{background:var(--blk);padding:24px 40px;display:flex;justify-content:space-between;align-items:center}
+.footer-tagline{font-family:var(--int);color:rgba(255,255,255,.2);font-size:10px;letter-spacing:.04em;margin-top:5px}
+.footer-links{display:flex;gap:20px}
+.footer-link{font-family:var(--int);color:rgba(255,255,255,.28);font-size:11px;cursor:pointer;transition:color .15s}
+.footer-link:hover{color:rgba(255,255,255,.7)}
+</style>
+</head>
+<body>
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div id="mf-area">
+      <div class="modal-title">Let's talk</div>
+      <div class="modal-sub">Tell us what you're working on. We'll get back within 24 hours — usually sooner.</div>
+      <div class="modal-row">
+        <div class="mf"><label>Your name</label><input type="text" placeholder="Saddam"></div>
+        <div class="mf"><label>Company</label><input type="text" placeholder="OrbTech"></div>
+      </div>
+      <div class="mf"><label>Email</label><input type="email" placeholder="you@company.com"></div>
+      <div class="mf"><label>What do you need help with?</label>
+        <select><option>— Select a service</option><option>Tech & dev</option><option>Marketing</option><option>CRM & automation</option><option>Creative</option><option>Operations</option><option>Not sure yet</option></select>
+      </div>
+      <div class="mf"><label>Tell us more (optional)</label><textarea placeholder="Brief description of your situation..."></textarea></div>
+      <div class="modal-actions">
+        <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+        <button class="modal-submit" onclick="submitModal()">Send it →</button>
+      </div>
+    </div>
+    <div class="modal-success" id="msuccess">
+      <div class="success-icon"><i class="ti ti-check"></i></div>
+      <div class="success-title">You're in the queue</div>
+      <div class="success-body">We've got your message. Expect a reply from Saddam or Daniyal within 24 hours. No automated follow-ups — just a real reply.</div>
+      <button class="modal-submit" style="width:100%" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <svg width="148" height="34" viewBox="0 0 148 34" fill="none" aria-label="OrbTech">
+    <path d="M17 4 A13 13 0 1 1 7 26" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M17 8.5 A8.5 8.5 0 1 1 10 26" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <circle cx="10" cy="26.5" r="1.3" fill="white"/>
+    <circle cx="26.5" cy="10" r="2.8" fill="#0b9747"/>
+    <line x1="26.5" y1="10" x2="33" y2="3.5" stroke="#0b9747" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="26.5" y1="10" x2="34" y2="12" stroke="#0b9747" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="40" y="24" font-family="'Plus Jakarta Sans',sans-serif" font-size="20" font-weight="800" fill="white" letter-spacing="-0.8">orb</text>
+    <text x="79" y="24" font-family="'Plus Jakarta Sans',sans-serif" font-size="20" font-weight="800" fill="#0b9747" letter-spacing="-0.8">t</text>
+    <text x="88" y="24" font-family="'Plus Jakarta Sans',sans-serif" font-size="20" font-weight="800" fill="white" letter-spacing="-0.8">ech</text>
+  </svg>
+  <div class="nav-right">
+    <div class="nav-link" id="svc-nav" onmouseenter="openMega()" onmouseleave="startClose()">Services <i class="ti ti-chevron-down" style="font-size:10px"></i></div>
+    <div class="nav-link">Contact us</div>
+    <button class="nav-cta" onclick="openModal()">Let's talk</button>
+  </div>
+</div>
+
+<div class="mega" id="mega" onmouseenter="cancelClose()" onmouseleave="startClose()">
+  <div class="mega-left">
+    <div class="mega-svc act" onmouseenter="setSvc('tech',this)">Tech & dev <i class="ti ti-chevron-right" style="font-size:11px;opacity:.4"></i></div>
+    <div class="mega-svc" onmouseenter="setSvc('mkt',this)">Marketing <i class="ti ti-chevron-right" style="font-size:11px;opacity:.4"></i></div>
+    <div class="mega-svc" onmouseenter="setSvc('crm',this)">CRM & automation <i class="ti ti-chevron-right" style="font-size:11px;opacity:.4"></i></div>
+    <div class="mega-svc" onmouseenter="setSvc('creative',this)">Creative <i class="ti ti-chevron-right" style="font-size:11px;opacity:.4"></i></div>
+    <div class="mega-svc" onmouseenter="setSvc('ops',this)">Operations <i class="ti ti-chevron-right" style="font-size:11px;opacity:.4"></i></div>
+  </div>
+  <div class="mega-right" id="mega-right"></div>
+</div>
+
+<div class="hero">
+  <div class="hero-bg">
+    <svg width="360" height="360" viewBox="0 0 80 80" fill="none">
+      <path d="M40 5 A35 35 0 1 1 14 67" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M40 14 A26 26 0 1 1 19 61" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <circle cx="19" cy="62" r="2.5" fill="white"/>
+      <circle cx="62" cy="20" r="5.5" fill="#0b9747"/>
+      <line x1="62" y1="20" x2="74" y2="8" stroke="#0b9747" stroke-width="2.8" stroke-linecap="round"/>
+      <line x1="62" y1="20" x2="76" y2="24" stroke="#0b9747" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="hero-h1">Your business is leaking<br>time and money.<br><span class="ul">We fix that</span> — in weeks.</div>
+  <div class="hero-sub">You work directly with the people doing the work. No layers, no handoffs, no surprises.</div>
+  <div class="hero-ctas">
+    <button class="btn-green" onclick="openModal()">Book a discovery call</button>
+    <button class="btn-sec" onclick="scrollToSvc()">See our services</button>
+  </div>
+</div>
+
+<div class="proof">
+  <div><div class="proof-n">48h</div><div class="proof-l">Brief to kickoff</div></div>
+  <div><div class="proof-n">5</div><div class="proof-l">Service domains, one team</div></div>
+  <div><div class="proof-n">4</div><div class="proof-l">Regions — MENA, South Asia, US, EU</div></div>
+  <div><div class="proof-n">0</div><div class="proof-l">Middlemen between you and delivery</div></div>
+</div>
+
+<div class="sec" id="svc-sec">
+  <div class="sec-eye">What we do</div>
+  <div class="sec-h">Everything your business needs,<br><span class="ul">under one roof</span></div>
+  <div class="sec-sub">One engagement or a full stack — we scope it with you. No retainer pressure, no lock-in.</div>
+  <div class="svc-grid">
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-code"></i></div><div class="svc-name">Tech & dev</div><div class="svc-lines">Web apps, mobile, game dev<br>API integrations & custom builds<br>Fix, extend, or rebuild from scratch</div></div>
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-speakerphone"></i></div><div class="svc-name">Marketing</div><div class="svc-lines">Paid ads, SEO, social & email<br>Campaign strategy to execution<br>PR, influencer & content marketing</div></div>
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-settings-automation"></i></div><div class="svc-name">CRM & automation</div><div class="svc-lines">HubSpot setup, migration & training<br>Zapier, Clay & Apollo workflows<br>Lead pipeline built to actually convert</div></div>
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-brush"></i></div><div class="svc-name">Creative</div><div class="svc-lines">Brand identity & visual systems<br>Video production & motion design<br>Decks, assets & content at scale</div></div>
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-layout-kanban"></i></div><div class="svc-name">Operations</div><div class="svc-lines">ClickUp, Jira & Asana from zero<br>Process mapping & documentation<br>Team onboarding & tool training</div></div>
+    <div class="svc-card dashed" style="opacity:.9">
+      <div>
+        <div class="svc-ico" style="background:var(--gray2)"><i class="ti ti-help" style="color:var(--txtm)"></i></div>
+        <div class="svc-name" style="color:var(--txts)">Not sure where to start?</div>
+        <div class="svc-lines" style="color:var(--txtm)">Tell us your problem. We'll figure out what fits and scope it with you — no commitment required.</div>
+      </div>
+      <button class="svc-cta" onclick="openModal()">Contact us</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec" style="background:#0a0a0a;border-color:rgba(255,255,255,.06)">
+  <div class="sec-eye">Who we are</div>
+  <div class="story-grid">
+    <div class="story-video">
+      <div class="story-play"><i class="ti ti-player-play"></i></div>
+      <div class="story-vid-lbl">2 min · Our story</div>
+    </div>
+    <div class="story-copy">
+      <div class="story-q">We're not a body shop.<br>We're your <span class="ul">execution partners</span>.</div>
+      <div class="story-body">Two founders. One technical, one growth. When you hire OrbTech, you get us — not a coordinator who'll ask us what to tell you. We obsess over outcomes, not billable hours. Every decision has to serve your business — nothing else.</div>
+      <div style="display:flex;gap:16px">
+        <div style="display:flex;align-items:center;gap:10px"><div class="f-av">S</div><div><div class="f-name">Saddam</div><div class="f-role">Technical lead</div></div></div>
+        <div style="display:flex;align-items:center;gap:10px"><div class="f-av">D</div><div><div class="f-name">Daniyal</div><div class="f-role">Growth & strategy</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-eye">How we work</div>
+  <div class="sec-h">From brief to delivery —<br><span class="ul">no black boxes</span></div>
+  <div class="sec-sub">Click any step to see what actually happens inside it.</div>
+  <div class="proc-track" id="proc">
+    <div class="proc-step act" onclick="setStep(0)"><div class="proc-dot">1</div><div class="proc-lbl">Discovery</div></div>
+    <div class="proc-step" onclick="setStep(1)"><div class="proc-dot">2</div><div class="proc-lbl">Scoping</div></div>
+    <div class="proc-step" onclick="setStep(2)"><div class="proc-dot">3</div><div class="proc-lbl">Build</div></div>
+    <div class="proc-step" onclick="setStep(3)"><div class="proc-dot">4</div><div class="proc-lbl">Review</div></div>
+    <div class="proc-step" onclick="setStep(4)"><div class="proc-dot">5</div><div class="proc-lbl">Handoff</div></div>
+  </div>
+  <div class="proc-detail" id="proc-detail"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-eye">Impact</div>
+  <div class="sec-h">Before and after<br><span class="ul">working with OrbTech</span></div>
+  <div class="sec-sub">Toggle between scenarios to see real delivery timelines.</div>
+  <div class="ba-toggle">
+    <button class="ba-btn act" onclick="setBa(0,this)">CRM setup</button>
+    <button class="ba-btn" onclick="setBa(1,this)">Marketing launch</button>
+    <button class="ba-btn" onclick="setBa(2,this)">Web build</button>
+  </div>
+  <div class="ba-grid" id="ba-grid"></div>
+  <div class="ba-recall">
+    <div>
+      <div class="ba-recall-copy">Want results like this?</div>
+      <div class="ba-recall-sub">Tell us what you're working on. We'll scope it honestly.</div>
+    </div>
+    <button class="btn-green" onclick="openModal()">Book a discovery call</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-eye">ROI calculator</div>
+  <div class="sec-h">What is <span class="ul">manual work</span> costing you?</div>
+  <div class="sec-sub">Drag the sliders. See the number that justifies the call.</div>
+  <div class="calc-sliders">
+    <div class="calc-group"><label>Hours per week on manual tasks</label><input type="range" min="2" max="40" value="15" step="1" id="hrs" oninput="doCalc()"><div class="calc-val" id="hrs-out">15 hrs / week</div></div>
+    <div class="calc-group"><label>Your effective hourly rate (USD)</label><input type="range" min="20" max="300" value="75" step="5" id="rate" oninput="doCalc()"><div class="calc-val" id="rate-out">$75 / hr</div></div>
+  </div>
+  <div class="calc-out">
+    <div class="calc-item1"><div class="calc-cl">Monthly cost doing it manually</div><div class="calc-cv" id="calc-cost">$24,375</div></div>
+    <div class="calc-item2"><div class="calc-cl">OrbTech one-time setup (est.)</div><div class="calc-cv" id="calc-setup">$2,900</div></div>
+    <div class="calc-note" id="calc-note">At your rate, OrbTech pays for itself in under 2 weeks — and keeps saving you money every month after.</div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-eye">Self-assessment</div>
+  <div class="sec-h">Is your stack <span class="ul">costing you more</span> than it should?</div>
+  <div class="sec-sub">Check what applies. We'll show you exactly where to focus.</div>
+  <div class="cl-list" id="cl-list">
+    <div class="cl-item" onclick="toggleCl(this)" data-svc="CRM & Automation"><div class="cl-box"><i class="ti ti-check"></i></div><div class="cl-text">Leads fall through after first contact — no consistent follow-up</div><div class="cl-tag">CRM</div></div>
+    <div class="cl-item" onclick="toggleCl(this)" data-svc="Operations"><div class="cl-box"><i class="ti ti-check"></i></div><div class="cl-text">Your team tracks tasks in WhatsApp, email threads, or spreadsheets</div><div class="cl-tag">Ops</div></div>
+    <div class="cl-item" onclick="toggleCl(this)" data-svc="Marketing"><div class="cl-box"><i class="ti ti-check"></i></div><div class="cl-text">Spending on ads or SEO but can't tell what's actually driving revenue</div><div class="cl-tag">Marketing</div></div>
+    <div class="cl-item" onclick="toggleCl(this)" data-svc="Tech & Dev"><div class="cl-box"><i class="ti ti-check"></i></div><div class="cl-text">Your website hasn't been updated in over a year — or it's embarrassing</div><div class="cl-tag">Tech</div></div>
+    <div class="cl-item" onclick="toggleCl(this)" data-svc="CRM & Automation"><div class="cl-box"><i class="ti ti-check"></i></div><div class="cl-text">Onboarding a new client or employee takes more than a week</div><div class="cl-tag">Automation</div></div>
+  </div>
+  <div class="cl-result" id="cl-result"></div>
+</div>
+
+<div class="sec" style="border-bottom:none">
+  <div class="sec-eye">Chat with us</div>
+  <div class="sec-h">Not sure where to start?</div>
+  <div class="chat-section-inner">
+    <div class="chat-recall">
+      <div class="chat-recall-title">Three ways to reach us</div>
+      <div class="chat-recall-sub">No forms that disappear into a void. Pick what works for you.</div>
+      <div class="chat-recall-items">
+        <div class="chat-recall-item"><i class="ti ti-message-circle"></i>Chat with our assistant — get pointed to the right service in 2 minutes</div>
+        <div class="chat-recall-item"><i class="ti ti-calendar"></i>Book a 30-min discovery call — no pitch, just listening</div>
+        <div class="chat-recall-item"><i class="ti ti-mail"></i>Drop us a message — we reply within 24 hours, always</div>
+      </div>
+      <button class="btn-green" style="width:100%;padding:13px" onclick="openModal()">Book a discovery call</button>
+    </div>
+    <div class="chat-win">
+      <div class="chat-hdr">
+        <div class="chat-av"><i class="ti ti-robot"></i></div>
+        <div><div class="chat-name">OrbTech assistant</div><div class="chat-status">Online now</div></div>
+      </div>
+      <div class="chat-msgs" id="chat-msgs"><div class="msg bot">Hey! What's the biggest challenge your business is facing right now?</div></div>
+      <div class="chat-sugs" id="chat-sugs">
+        <div class="chat-sug" onclick="suggest(this)">Fix my CRM</div>
+        <div class="chat-sug" onclick="suggest(this)">Launch paid ads</div>
+        <div class="chat-sug" onclick="suggest(this)">Build a website</div>
+        <div class="chat-sug" onclick="suggest(this)">Automate workflows</div>
+      </div>
+      <div class="chat-inp-row">
+        <input class="chat-inp" id="chat-in" placeholder="Type your challenge..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" onclick="sendChat()" aria-label="Send"><i class="ti ti-arrow-up"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div>
+    <svg width="130" height="28" viewBox="0 0 148 34" fill="none" opacity=".4">
+      <path d="M17 4 A13 13 0 1 1 7 26" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M17 8.5 A8.5 8.5 0 1 1 10 26" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <circle cx="10" cy="26.5" r="1.3" fill="white"/>
+      <circle cx="26.5" cy="10" r="2.8" fill="#0b9747"/>
+      <line x1="26.5" y1="10" x2="33" y2="3.5" stroke="#0b9747" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="26.5" y1="10" x2="34" y2="12" stroke="#0b9747" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="40" y="24" font-family="'Plus Jakarta Sans',sans-serif" font-size="20" font-weight="800" fill="white" letter-spacing="-0.8">orb</text>
+      <text x="79" y="24" font-family="'Plus Jakarta Sans',sans-serif" font-size="20" font-weight="800" fill="#0b9747" letter-spacing="-0.8">t</text>
+      <text x="88" y="24" font-family="'Plus Jakarta Sans',sans-serif" font-size="20" font-weight="800" fill="white" letter-spacing="-0.8">ech</text>
+    </svg>
+    <div class="footer-tagline">Technology with Purpose</div>
+  </div>
+  <div class="footer-links">
+    <div class="footer-link">Services</div>
+    <div class="footer-link">Contact</div>
+    <div class="footer-link">LinkedIn</div>
+    <div class="footer-link">Upwork</div>
+  </div>
+</div>
+
+<script>
+var svcData={tech:{title:'Tech & dev',desc:'We build, fix, and extend digital products across web, mobile, and game platforms.',uses:[{t:'Build your product from scratch',d:'Web apps, mobile apps, game mechanics'},{t:'Fix & extend existing platforms',d:'Debug, refactor, or add new features'},{t:'API integrations & automations',d:'Connect your tools, eliminate manual steps'},{t:'Custom internal tools',d:'Dashboards, admin panels, workflow apps'}]},mkt:{title:'Marketing',desc:'Full-funnel marketing from strategy to execution — ads, SEO, email, social, PR.',uses:[{t:'Run paid ads that actually convert',d:'Google, Meta, LinkedIn — built and managed'},{t:'Build your SEO foundation',d:'Technical SEO, content, link building'},{t:'Launch email campaigns that sell',d:'Sequences, newsletters, automations'},{t:'PR & influencer strategy',d:'Coverage that builds brand authority'}]},crm:{title:'CRM & automation',desc:'Stop losing leads. Set up your CRM right and automate the work you hate.',uses:[{t:'Stop losing leads to a broken CRM',d:'HubSpot setup, migration, data clean-up'},{t:'Automate your follow-up pipeline',d:'Sequences, scoring, routing — connected'},{t:'Connect Clay, Zapier & Apollo',d:'Prospecting and outreach on autopilot'},{t:'Train your team to actually use it',d:'Adoption-first onboarding & documentation'}]},creative:{title:'Creative',desc:'Brand identity, video, motion design, and content — built to perform.',uses:[{t:'Brand identity & visual system',d:'Logo, guidelines, assets — built to scale'},{t:'Video production & animation',d:'Explainers, ads, social-ready content'},{t:'Decks, assets & content at scale',d:'Pitch decks, case studies, ad creatives'},{t:'Social content & copywriting',d:'Ongoing content in your brand voice'}]},ops:{title:'Operations',desc:'Get your team running on the right tools with the right processes.',uses:[{t:'Set up ClickUp or Jira from zero',d:'Structure that grows with your team'},{t:'Map & document your workflows',d:'SOPs, runbooks, process diagrams'},{t:'Team onboarding & tool training',d:'So nothing falls apart when you scale'},{t:'Project governance & reporting',d:'Visibility without micromanagement'}]}};
+var ct=null;
+function openMega(){cancelClose();document.getElementById('mega').classList.add('open');setSvc('tech',document.querySelector('.mega-svc.act'))}
+function startClose(){ct=setTimeout(function(){document.getElementById('mega').classList.remove('open')},180)}
+function cancelClose(){if(ct){clearTimeout(ct);ct=null}}
+function setSvc(k,el){var d=svcData[k];if(!d)return;document.querySelectorAll('.mega-svc').forEach(function(i){i.classList.remove('act')});el.classList.add('act');document.getElementById('mega-right').innerHTML='<div class="mega-title">'+d.title+'</div><div class="mega-desc">'+d.desc+'</div><div class="mega-uses">'+d.uses.map(function(u){return'<div class="mega-use"><div class="mega-use-t">'+u.t+'</div><div class="mega-use-d">'+u.d+'</div></div>'}).join('')+'</div><div class="mega-foot"><button class="mega-foot-btn" onclick="openModal()">Explore '+d.title+'</button><span class="mega-foot-link" style="margin-left:8px">or book a scoping call →</span></div>'}
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.getElementById('msuccess').classList.remove('show');document.getElementById('mf-area').style.display='block'}
+function submitModal(){document.getElementById('mf-area').style.display='none';document.getElementById('msuccess').classList.add('show')}
+function scrollToSvc(){document.getElementById('svc-sec').scrollIntoView({behavior:'smooth'})}
+var steps=['<strong>Discovery call (30–60 min)</strong>We listen first. You walk us through your business, blockers, and what success looks like. No pitch, no template. We come with questions.','<strong>Scoping (1–2 days)</strong>We write a clear brief: deliverables, timeline, fixed price. You approve before anything starts. No scope creep without your sign-off.','<strong>Build</strong>One named contact owns delivery. Weekly check-ins. You see real progress — not a status update that says "in progress."','<strong>Review & feedback</strong>One structured round of feedback before delivery. Nothing ships without your explicit sign-off.','<strong>Handoff & 30-day support</strong>Clean documentation, knowledge transfer, 30-day support window. We don\'t disappear after delivery.'];
+function setStep(i){document.querySelectorAll('#proc .proc-step').forEach(function(s,j){s.classList.remove('act','done');if(j<i)s.classList.add('done');if(j===i)s.classList.add('act')});document.getElementById('proc-detail').innerHTML=steps[i]}
+var baData=[{before:{big:'3 months',desc:'to get HubSpot pipeline live',note:'Manual follow-ups, leads lost daily',bar:85},after:{big:'11 days',desc:'full CRM + automation live',note:'Automated sequences, clean data',bar:22}},{before:{big:'6 weeks',desc:'to launch first paid campaign',note:'Back-and-forth, no clear brief',bar:78},after:{big:'9 days',desc:'live campaigns across 3 channels',note:'Clear brief → immediate execution',bar:18}},{before:{big:'4 months',desc:'previous agency estimate',note:'Revisions, delays, missed scope',bar:92},after:{big:'3 weeks',desc:'live, tested, handed over',note:'Fixed scope, fixed timeline, delivered',bar:24}}];
+function renderBa(d){document.getElementById('ba-grid').innerHTML='<div class="ba-card ba-before"><div class="ba-tag">Before</div><div class="ba-n">'+d.before.big+'</div><div class="ba-d">'+d.before.desc+'</div><div class="ba-bar-bg"><div class="ba-bar-fill" style="width:'+d.before.bar+'%;background:#f09595"></div></div><div class="ba-note">'+d.before.note+'</div></div><div class="ba-card ba-after"><div class="ba-tag">After</div><div class="ba-n">'+d.after.big+'</div><div class="ba-d">'+d.after.desc+'</div><div class="ba-bar-bg"><div class="ba-bar-fill" style="width:'+d.after.bar+'%;background:var(--g)"></div></div><div class="ba-note">'+d.after.note+'</div></div>'}
+function setBa(i,el){document.querySelectorAll('.ba-btn').forEach(function(b){b.classList.remove('act')});el.classList.add('act');renderBa(baData[i])}
+function doCalc(){var h=parseInt(document.getElementById('hrs').value);var r=parseInt(document.getElementById('rate').value);document.getElementById('hrs-out').textContent=h+' hrs / week';document.getElementById('rate-out').textContent='$'+r+' / hr';var m=Math.round(h*r*4.33);var s=Math.max(900,Math.round(m*0.12));var w=Math.round((s/m)*4.33*10)/10;document.getElementById('calc-cost').textContent='$'+m.toLocaleString();document.getElementById('calc-setup').textContent='$'+s.toLocaleString();document.getElementById('calc-note').textContent='At your rate, OrbTech pays for itself in '+w+' weeks — then keeps saving you money every month after.'}
+function toggleCl(el){el.classList.toggle('chk');var sv=[];document.querySelectorAll('#cl-list .cl-item.chk').forEach(function(i){sv.push(i.dataset.svc)});var u=[...new Set(sv)];var res=document.getElementById('cl-result');if(!u.length){res.className='cl-result';return}var recs=u.map(function(s){return'<div class="cl-rec"><i class="ti ti-arrow-right"></i>'+s+'</div>'}).join('');var head=u.length===1?'One clear area to fix':u.length+' areas costing you';var sub=u.length===1?'One focused engagement can fix this.':'A bundled engagement makes the most sense here.';res.innerHTML='<div class="cl-res-head"><i class="ti ti-bulb"></i><div><div class="cl-res-title">'+head+'</div><div class="cl-res-sub">'+sub+'</div></div></div><div class="cl-res-body"><div style="font-family:var(--jk);font-size:12px;font-weight:700;color:var(--gd);margin-bottom:10px">Recommended services:</div><div class="cl-recs">'+recs+'</div><button class="cl-res-cta" onclick="openModal()">Book a free scoping call →</button></div>';res.className='cl-result show'}
+var chatMap={'fix my crm':'Broken CRM is one of our most common briefs. HubSpot setup + automation in under 2 weeks is typical. Want me to connect you with Saddam directly?','launch paid ads':'Paid ads are Daniyal\'s space — Google, Meta, LinkedIn. He\'d want to know your budget and target market first. Where are your customers?','build a website':'Web builds are scoped by complexity. Landing page = 1 week. Full product = 3–4 weeks. What are you working with?','automate workflows':'Automation usually gives the highest ROI. Zapier, HubSpot, Clay — depends on your stack. What\'s the most painful manual task right now?'};
+var defR=['Got it — that\'s something we\'ve solved before. Can you tell me a bit more about your current setup?','Makes sense. Is this something you need done in the next 30 days, or still planning?','We\'d want to scope that properly. Should I connect you with Saddam or Daniyal directly?'];
+var ri=0;
+function suggest(el){document.getElementById('chat-in').value=el.textContent;sendChat()}
+function sendChat(){var inp=document.getElementById('chat-in');var v=inp.value.trim();if(!v)return;var msgs=document.getElementById('chat-msgs');var um=document.createElement('div');um.className='msg user';um.textContent=v;msgs.appendChild(um);inp.value='';document.getElementById('chat-sugs').style.display='none';msgs.scrollTop=msgs.scrollHeight;var k=v.toLowerCase().replace(/[^a-z ]/g,'').trim();var rep=chatMap[k]||defR[ri%defR.length];ri++;setTimeout(function(){var bm=document.createElement('div');bm.className='msg bot';bm.textContent=rep;msgs.appendChild(bm);msgs.scrollTop=msgs.scrollHeight},700)}
+setStep(0);renderBa(baData[0]);doCalc();
+</script>
+</body>
+</html>
